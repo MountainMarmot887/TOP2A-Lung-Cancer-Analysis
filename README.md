@@ -12,7 +12,7 @@ This project was completed for **SEIS 631 — Choose Your Own Hypothesis (CYOH)*
 
 **Research question:** Is TOP2A gene expression higher in lung cancer tissue than in matched adjacent-normal lung tissue?
 
-- **Null hypothesis (H₀):** There is no systematic difference in TOP2A expression between the two tissue types.
+- **Null hypothesis (H₀):** There is no systematic directional difference in TOP2A expression between the two tissue types.
 - **Alternative hypothesis (H₁):** TOP2A expression is higher in tumor tissue.
 
 The observational unit is the patient. Each patient contributes one tumor sample and one matched adjacent-normal sample.
@@ -38,22 +38,22 @@ The dataset was examined to understand its structure, sample characteristics, an
 
 For each patient, the paired expression difference was calculated:
 
-\[
-d_i = \text{Tumor Expression}_i - \text{Normal Expression}_i
-\]
+**Paired difference = Tumor expression − Normal expression**
 
 A positive difference indicates higher TOP2A expression in tumor tissue.
 
 ### Paired Permutation Test
 
-A one-sided paired permutation test was used to evaluate whether the mean paired expression difference was greater than zero.
+Following Allen Downey's *There Is Only One Test* framework, a one-sided paired permutation test was used to evaluate whether the mean paired expression difference was greater than zero.
 
 - **Unit:** Patient (60 matched pairs)
 - **Test statistic:** Mean paired expression difference
-- **Null model:** Randomly flip the signs of paired differences to represent the null distribution.
+- **Null model:** Randomly flip the signs of paired differences to simulate outcomes under the null hypothesis.
 - **Alternative:** Mean paired difference greater than zero.
 - **Significance level:** α = 0.05
 - **Permutations:** 100,000
+
+The p-value estimates the proportion of simulated mean differences that were at least as large as the observed mean difference.
 
 ### Bootstrap Uncertainty Estimation
 
@@ -117,6 +117,7 @@ These findings support the research hypothesis within the population represented
 
 - `eda_CYOH.ipynb` — Jupyter Notebook containing data exploration, visualization, hypothesis testing, bootstrap analysis, and BS-Audit.
 - `README.md` — Project overview, methods, results, and limitations.
+- `.gitignore` — Excludes local dataset and backup files from version control.
 
 ## 8. Reproducibility
 
@@ -124,14 +125,20 @@ To reproduce the analysis:
 
 1. Clone this repository.
 2. Download the GSE19804 series matrix file from [NCBI GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE19804).
-3. Place the downloaded file in the data location expected by the notebook.
-4. Open `eda_CYOH.ipynb` in Jupyter Notebook or JupyterLab.
-5. Run the notebook cells in order.
+3. Create a folder named `data` in the repository's root directory.
+4. Place `GSE19804_series_matrix.txt` inside the `data` folder.
+5. Open `eda_CYOH.ipynb` in Jupyter Notebook or JupyterLab.
+6. Run the notebook cells in order.
 
-The notebook uses Python libraries for data manipulation, numerical analysis, and visualization. Random seeds are specified for reproducibility.
+The notebook uses relative file paths, so the dataset must be located at `data/GSE19804_series_matrix.txt`.
+
+The analysis uses Python libraries for data manipulation, numerical analysis, and visualization. Random seeds are specified for reproducibility.
+
+The raw dataset and local backup files are excluded from the GitHub repository using `.gitignore`.
 
 ## References
 
 - NCBI Gene Expression Omnibus. [GSE19804](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE19804).
-- Affymetrix. Human Genome U133 Plus 2.0 Array (GPL570).
+- Affymetrix. *Human Genome U133 Plus 2.0 Array (GPL570).*
+- Downey, A. B. (2011). [There Is Only One Test](https://allendowney.blogspot.com/2011/05/there-is-only-one-test.html).
 - Bergstrom, C. T., and West, J. D. *Calling Bullshit: The Art of Skepticism in a Data-Driven World.*
